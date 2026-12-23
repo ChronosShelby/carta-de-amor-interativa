@@ -1,0 +1,37 @@
+*{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* noite de lua, como a foto: coluna central; o unico vermelho e o lacre e o sim */
+:root{color-scheme:dark;--bg:#070a12;--bg2:#141b2e;--paper:#eceae4;--ink:#161b29;--moon:#f4f1e6;--mist:#aab3c8;--red:#b3263f}
+html,body{min-height:100%}
+body{background:linear-gradient(var(--bg),var(--bg2)) fixed var(--bg);color:var(--moon);font-family:Fraunces,Georgia,serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#c{z-index:5}#ceu{z-index:0}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding-block:32px 72px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));text-align:center}
+.lua{width:120px;height:120px;border-radius:50%;margin:8px auto 36px;background:radial-gradient(circle at 34% 38%,#0000 9%,#8a887d44 10% 17%,#0000 19%),radial-gradient(circle at 64% 66%,#8a887d44 0 12%,#0000 15%),radial-gradient(circle at 62% 28%,#8a887d33 0 7%,#0000 9%),radial-gradient(circle at 40% 35%,#fff,var(--moon) 45%,#c9c6b8);box-shadow:0 0 40px #f4f1e677,0 0 110px #f4f1e633}
+h1{font-weight:400;font-size:clamp(1.9rem,8vw,2.8rem);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2{font-weight:400;font-style:italic;font-size:1.6rem;margin:0 0 20px;text-wrap:balance}
+p{font-size:1.1rem;line-height:1.6}
+button{font:600 1.05rem Fraunces,Georgia,serif;border:1px solid var(--moon);border-radius:99px;padding:13px 24px;background:var(--moon);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid #8fb4ff;outline-offset:3px}
+#env{position:relative;width:min(300px,100%);aspect-ratio:3/2;margin:36px auto 20px;padding:0;border:0;border-radius:8px;background:#cfccc4;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#env::before{content:"";position:absolute;inset:0;background:#e4e1da;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .6s}
+#env.open::before{transform:scaleY(-.7)}
+#lacre{position:absolute;left:50%;top:58%;translate:-50% -50%;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:var(--red);color:var(--paper);box-shadow:0 0 0 0 var(--moon);transition:box-shadow .3s,scale .3s}
+#env.segurando #lacre{scale:1.25;box-shadow:0 0 0 10px var(--moon);transition:box-shadow 1.2s linear,scale 1.2s}
+#env.open #lacre{opacity:0}
+#conteudo{display:none}body.aberto #abertura{display:none}body.aberto #conteudo{display:block}
+.carta{background:var(--paper);color:var(--ink);border-radius:4px;padding:28px 22px;text-align:left;font:500 1.55rem/1.45 Caveat,cursive;box-shadow:0 0 60px #f4f1e622}
+.carta p{font-size:inherit;line-height:inherit;margin:0 0 14px}
+section{margin-top:72px}
+.foto{margin:0 -20px}
+.foto img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 86%,#0000);mask-image:linear-gradient(#0000,#000 14%,#000 86%,#0000)}
+.tempo{display:flex;justify-content:center;gap:28px;font-variant-numeric:tabular-nums}
+.tempo b{display:block;font-weight:400;font-size:2.6rem}.tempo span{color:var(--mist)}
+#const{display:block;width:100%;max-width:300px;margin:0 auto}
+#const circle{fill:#56607a;transition:fill .5s,r .5s}#const circle.on{fill:var(--moon);r:7;filter:drop-shadow(0 0 6px #fff)}
+#const line{stroke:var(--moon);stroke-width:1;opacity:0;transition:opacity .8s}#const line.on{opacity:.6}
+#motivo{min-height:4.2em;display:flex;align-items:center;justify-content:center;font:700 1.8rem/1.3 Caveat,cursive}
+.escolha{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;min-height:130px;align-items:center}
+#sim{background:var(--red);border-color:var(--red);color:#fff}
+#nao,#som{background:transparent;color:var(--moon)}
+#som{margin-top:20px;font-size:.95rem;padding:9px 18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

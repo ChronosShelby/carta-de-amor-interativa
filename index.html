@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pra você, Maria Eduarda</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Uma carta de amor interativa em português. A pessoa abre um envelope, lê a carta, sorteia motivos pelos quais é amada e responde a uma pergunta. Fundo cor de vinho com corações flutuando.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+<canvas id="ceu" aria-hidden="true"></canvas>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+  <div class="lua" aria-hidden="true"></div>
+  <div id="abertura">
+    <h1>Maria Eduarda, deixei uma carta pra você</h1>
+    <button id="env" aria-label="Segure para abrir a carta"><span id="lacre">♥</span></button>
+    <p>Segure o lacre para abrir</p>
+  </div>
+  <div id="conteudo">
+    <h1 id="titulo"></h1>
+    <div class="carta">
+      <p>Eu queria te dizer uma coisa que às vezes não cabe numa mensagem: você é muito especial pra mim.</p>
+      <p>Amo o seu sorriso. Amo o seu cabelo. E amo o jeito que você se importa em fazer as coisas darem certo.</p>
+      <p>Faz pouco tempo no calendário, mas já é o suficiente pra eu saber que quero muito mais tempo com você.</p>
+      <p>Obrigado por ser você. Eu te amo, hoje e em todos os dias que vierem.</p>
+      <p id="assinatura" style="text-align:right;margin:0;white-space:pre-line"></p>
+    </div>
+    <button id="som" aria-pressed="false">♪ Tocar música</button>
+    <p>A música que eu dedico a você:<br>“Meu Oxigênio”, de Matheus &amp; Kauan</p>
+    <audio id="audio" src="src/assets/audio/musica.mp3" loop preload="auto"></audio>
+    <section>
+      <h2>A lua é linda, mas nada se compara ao brilho do seu olhar</h2>
+      <figure class="foto"><img src="src/assets/images/nos.jpg" alt="Igor Gabriel e Maria Eduarda juntos numa noite de lua cheia" width="900" height="1600"></figure>
+    </section>
+    <section>
+      <h2>Nosso tempo juntos, desde 23/11/2026</h2>
+      <div class="tempo"><div><b id="d">0</b><span>dias</span></div><div><b id="h">0</b><span>horas</span></div><div><b id="m">0</b><span>minutos</span></div></div>
+    </section>
+    <section>
+      <h2>Cada estrela guarda um motivo</h2>
+      <svg id="const" viewBox="0 0 200 180" role="img" aria-label="Constelação em forma de coração"></svg>
+      <div id="motivo" aria-live="polite">Acenda a primeira</div>
+      <button id="sortear">Acender uma estrela</button>
+    </section>
+    <section>
+      <h2 id="pergunta">Você aceita continuar sendo o meu amor pro resto da vida?</h2>
+      <div class="escolha"><button id="sim">Sim!</button><button id="nao">Não</button></div>
+    </section>
+    <section>
+      <p>E feliz Natal, meu amor. O meu presente favorito deste ano é você. 🎄</p>
+    </section>
+  </div>
+</main>
+<script src="src/js/script.js"></script>
+</body>
+</html>
